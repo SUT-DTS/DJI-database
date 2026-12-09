@@ -1,0 +1,16 @@
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*~
+
+# Files >= 100 MiB (handled via GitHub Release or official redirect links)
+赛事产品/裁判系统/赛事引擎 RoboMaster Champion/RMUC 2026 赛事引擎学生版/RMUC 2026 软件使用说明视频.zip
+赛事产品/裁判系统/赛事引擎 RoboMaster Champion/历史资料/RMUC 2025 赛事引擎学生版/软件使用教程.zip
+赛事产品/裁判系统/赛事引擎 RoboMaster Champion/RMUL 2026 赛事引擎学生版/软件使用教程.zip
+赛事产品/机器人套件/停产/RoboMaster AI Robot 2020/RoboMaster AI机器人 2020标准版 三维模型 .stp
+赛事产品/机器人套件/停产/RoboMaster 2023 飞行器套件空机版/RoboMaster飞行器套件2023版开源方案.pdf
+赛事产品/机器人套件/停产/RoboMaster AI Robot 2019/RoboMaster AI Robot Mechanism STEP drawings.STEP
+赛事产品/机器人套件/停产/RoboMaster 2020 自组装版 A 型/RoboMaster 竞赛机器人 2020自组装版 A型-3D图纸.stp
+技术评审/思源宋体.zip
