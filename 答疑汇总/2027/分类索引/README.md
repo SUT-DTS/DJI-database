@@ -1,6 +1,6 @@
 # 2027 答疑分类索引
 
-> VSCode 中按 `Ctrl+Shift+V`（macOS `Cmd+Shift+V`）打开预览，即可单击编号查看问答。
+> 内置 Markdown 预览中单击编号查看问答；Office Viewer 编辑器中使用双击或 `Ctrl+单击`（macOS `Cmd+单击`）。
 
 [全部问答](../README.md) · [VSCode 检索指南](../../VSCode检索指南.md)
 

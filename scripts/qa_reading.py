@@ -8,7 +8,7 @@ import re
 
 LAYOUT_VERSION = 2
 MANIFEST = '阅读布局清单.json'
-READING_HINT = '> VSCode 中按 `Ctrl+Shift+V`（macOS `Cmd+Shift+V`）打开预览，即可单击编号查看问答。'
+READING_HINT = '> 内置 Markdown 预览中单击编号查看问答；Office Viewer 编辑器中使用双击或 `Ctrl+单击`（macOS `Cmd+单击`）。'
 
 
 def cell(text):
@@ -67,7 +67,8 @@ def reading_files(data):
         lines = ['| 编号 | 赛事 | 问题分类 | 问题摘要 |', '| --- | --- | --- | --- |']
         for r in items:
             marker = '' if r['published'] else '（不再公示）'
-            lines.append(f"| {link('#' + str(r['number']), prefix + paths[r['number']])}{marker} | {cell(r['competition'])} | {cell(r['category'])} | {cell(r['question'][:100])} |")
+            # Office Viewer 会把 #1 识别为 Obsidian 标签并忽略点击，链接文字使用纯数字。
+            lines.append(f"| {link(str(r['number']), prefix + paths[r['number']])}{marker} | {cell(r['competition'])} | {cell(r['category'])} | {cell(r['question'][:100])} |")
         return lines
     index = ['# RMU 2027 规则答疑索引', '', READING_HINT, '',
              f"来源快照 {data['archivedAt']}。当前公开 {data['publishedCount']} 条，历史保留 {len(records)} 条。", '',

@@ -77,6 +77,21 @@ class ArchiveTests(unittest.TestCase):
         self.assertIn(path, files['分类索引/赛事/超级对抗赛.md'])
         self.assertIn('中文/路径:&lt;&gt;', files[path])
 
+    def test_numeric_links_do_not_become_obsidian_tags(self):
+        from qa_reading import reading_files, record_path
+        records, _ = sync.normalize([fixture()])
+        data = {'records': records, 'archivedAt': '本地快照', 'publishedCount': 1, 'source': sync.SOURCE}
+        files = reading_files(data)
+        for name, text in files.items():
+            if name == 'README.md' or name.startswith('分类索引/'):
+                links = re.findall(r'\[([^]\n]+)\]\(<([^>]+)>\)', text)
+                numbers = [(label, target) for label, target in links if '/问答/' in target or target.startswith('问答/')]
+                if numbers:
+                    self.assertEqual(len(numbers), 1)
+                    self.assertEqual(numbers[0][0], '1')
+                    self.assertTrue(numbers[0][1].endswith(record_path(records[0])))
+                    self.assertFalse(numbers[0][0].startswith('#'))
+
     def test_sync_renames_question_and_removes_old_category_only(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(sync, 'DEST', Path(tmp)):
             raw = fixture()
