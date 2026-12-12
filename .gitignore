@@ -14,3 +14,7 @@ Thumbs.db
 赛事产品/机器人套件/停产/RoboMaster AI Robot 2019/RoboMaster AI Robot Mechanism STEP drawings.STEP
 赛事产品/机器人套件/停产/RoboMaster 2020 自组装版 A 型/RoboMaster 竞赛机器人 2020自组装版 A型-3D图纸.stp
 技术评审/思源宋体.zip
+
+# Python 同步工具缓存
+__pycache__/
+*.pyc

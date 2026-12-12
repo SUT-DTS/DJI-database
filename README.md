@@ -1,7 +1,7 @@
 # DJI-database · RoboMaster 官方资料归档库
 
 > **SUT-DTS 战队资料库 / Official RoboMaster Archive (2024–2027)**  
-> 收录 RoboMaster 官网（规则/资料中心）2024–2027 赛季比赛规则、通信协议、裁判系统文档与驱动、技术评审细则、产品手册与 CAD 图纸，支持中英文全版本查阅。  
+> 收录 RoboMaster 官网（规则/资料中心）2024–2027 赛季比赛规则、通信协议、裁判系统文档与驱动、技术评审细则、产品手册与 CAD 图纸，支持中英文全版本查阅。新增按赛季归档的官方答疑，社区资料单独置于「其他非官方资料」。
 > [中文目录导航](#中文目录导航) · [English Directory Index](#english-directory-index) · [Release 超大教程包](#github-release-托管资源超大教程视频包) · [超大文件官方直链](#超-100-mib-官方直链跳转)
 
 ---
@@ -14,6 +14,9 @@
 | **技术评审 Assessments** | 2024–2027 赛季规划、中期/完整形态考核、规则与裁判测评 | [技术评审/](技术评审) |
 | **赛事产品 Products** | 裁判系统、赛事引擎、机载端模块、机器人套件、电调电机配件 | [赛事产品/](赛事产品) |
 | **培训体系 Training** | 官方参赛攻略、开源材料、课程沙龙专栏索引 | [培训体系/](培训体系) |
+| **答疑汇总 Rule Q&A** | 按赛季归档公开问答、原编号与可用附件，支持手动同步 | [答疑汇总/](答疑汇总/README.md) |
+| **其他非官方资料 Community** | 战队与社区资料入口，当前预留 | [其他非官方资料/](其他非官方资料/README.md) |
+| **项目交接 Handover** | 目录边界、答疑同步、实测结果与后续待办 | [HANDOVER.md](HANDOVER.md) |
 | **清单与校验报告** | 本地抓取统计、跳转汇总、语言版本与参考文献说明 | [下载清单与校验报告](下载清单与校验报告.md) · [语言版本说明](语言版本说明与参考文献.md) |
 
 ---
@@ -77,6 +80,14 @@
 
 ---
 
+### 5. 答疑汇总与非官方资料
+
+- [2027 规则答疑索引](答疑汇总/2027/README.md) · [同步说明](答疑汇总/同步说明.md)
+- [其他非官方资料](其他非官方资料/README.md)
+- 答疑按官方公开视图保留原文和来源，归档时间与附件失效项见各赛季数据和同步报告。本机及云端定时同步尚未启用。
+
+---
+
 ## GitHub Release 托管资源（超大教程/视频包）
 
 因单文件超过 GitHub 100 MiB 限制，以下 3 份赛事引擎视频/教程压缩包托管于本仓库 Release [`v1.0.0-assets`](https://github.com/SUT-DTS/DJI-database/releases/tag/v1.0.0-assets)：
@@ -122,6 +133,9 @@ This repository archives RoboMaster official documentation (2024–2027, both Ch
   - [RM Assistant](赛事产品/RM%20Assistant) · [Purchase & After-Sales](赛事产品/产品购买%20%26%20售后)
 - **Training System (`培训体系/`)**:
   - [Guide](培训体系/参赛攻略) · [Open-Source Materials](培训体系/开源材料) · [Courses & Salons](培训体系/课程沙龙)
+- **Rule Q&A (`答疑汇总/`)**: [2027 index](答疑汇总/2027/README.md) · [Manual synchronization](答疑汇总/同步说明.md). No scheduled job is enabled.
+- **Community Resources (`其他非官方资料/`)**: [Reserved directory](其他非官方资料/README.md).
+- **Maintainer Handover**: [HANDOVER.md](HANDOVER.md).
 - **Large Files (>100 MiB)**:
   - 3 tutorial/video archives are hosted in GitHub Releases ([`v1.0.0-assets`](https://github.com/SUT-DTS/DJI-database/releases/tag/v1.0.0-assets)).
   - 5 oversized CAD models / manuals / font packages are stored as direct official download links and `[跳转] *.html` cards in their respective folders.
