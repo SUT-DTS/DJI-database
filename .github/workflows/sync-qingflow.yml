@@ -1,0 +1,108 @@
+name: 答疑定时同步
+
+on:
+  schedule:
+    # UTC 与北京时间均在每小时第 17 分钟触发，避开整点。
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qingflow-qa-sync-main
+  cancel-in-progress: false
+
+jobs:
+  synchronize:
+    if: github.repository == 'SUT-DTS/DJI-database' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: 检出主分支答疑与同步脚本
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts
+            答疑汇总/2027
+
+      - name: 准备 Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: 检查主分支推送权限
+        run: git push --dry-run origin HEAD:main
+
+      - name: 同步工具回归测试
+        run: python -m unittest discover -s scripts -p 'test_*.py'
+
+      - name: 同步全部公开问答与附件
+        id: synchronize
+        run: python -u scripts/sync_qingflow.py
+
+      - name: 校验阅读文件和附件
+        id: verify
+        run: python scripts/sync_qingflow.py --verify
+
+      - name: 有变化时提交至主分支
+        id: commit
+        shell: bash
+        run: |
+          git add -A -- '答疑汇总/2027'
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '自动同步2027赛季公开答疑'
+          git push origin HEAD:main
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: 记录运行结果
+        if: always() && steps.checkout.outcome == 'success'
+        env:
+          SYNC_STATUS: ${{ steps.synchronize.outcome }}
+          VERIFY_STATUS: ${{ steps.verify.outcome }}
+          COMMIT_STATUS: ${{ steps.commit.outcome }}
+          ARCHIVE_CHANGED: ${{ steps.commit.outputs.changed }}
+          ARCHIVE_COMMIT: ${{ steps.commit.outputs.commit }}
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
+          import json
+          import os
+
+          checked_at = datetime.now(timezone(timedelta(hours=8))).isoformat(timespec='seconds')
+          lines = [
+              '# 答疑同步结果', '',
+              f'- 检查时间 {checked_at}',
+              f"- 同步 {os.environ['SYNC_STATUS']}",
+              f"- 校验 {os.environ['VERIFY_STATUS']}",
+              f"- 提交步骤 {os.environ['COMMIT_STATUS']}",
+          ]
+          snapshot = Path('答疑汇总/2027/问答数据.json')
+          if snapshot.exists():
+              data = json.loads(snapshot.read_text(encoding='utf-8'))
+              attachments = {a['file']: a for r in data['records']
+                             for field in ('questionAttachments', 'answerAttachments')
+                             for a in r[field]}
+              available = sum(a.get('status') != 'unavailable' for a in attachments.values())
+              lines += [f"- 快照中公开问答 {data['publishedCount']} 条",
+                        f"- 本地附件 {available} 个，源站失效附件 {len(attachments) - available} 个",
+                        f"- 最近内容归档时间 {data['archivedAt']}"]
+          if os.environ.get('ARCHIVE_COMMIT'):
+              lines.append(f"- 已推送提交 {os.environ['ARCHIVE_COMMIT']}")
+          elif os.environ.get('ARCHIVE_CHANGED') == 'false':
+              lines.append('- 内容没有变化，未创建提交')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
+              output.write('\n'.join(lines) + '\n')
+          PY
