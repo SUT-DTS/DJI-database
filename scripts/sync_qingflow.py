@@ -3,7 +3,6 @@
 import argparse
 import concurrent.futures
 import hashlib
-import html
 import json
 import math
 from pathlib import Path
@@ -15,6 +14,8 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from datetime import datetime, timezone, timedelta
 
+from qa_reading import render, managed_files, remove_obsolete, verify_layout
+
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / '答疑汇总' / '2027'
 SOURCE = 'https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02'
@@ -24,6 +25,7 @@ FIELDS = {0: 'number', 479990966: 'pinned', 479990947: 'university',
           479990955: 'question', 479990956: 'questionAttachments',
           479990959: 'answer', 479990960: 'answerAttachments'}
 FILE_FIELDS = ('questionAttachments', 'answerAttachments')
+
 
 
 def now():
@@ -139,58 +141,12 @@ def verify():
                 if len(body) != a['bytes'] or digest(body) != a['sha256']:
                     raise RuntimeError('附件校验失败 ' + a['file'])
                 count += 1
+    verify_layout(data, DEST)
     numbers = [r['number'] for r in data['records']]
     assert len(numbers) == len(set(numbers))
     assert sum(r['published'] for r in data['records']) == data['publishedCount']
     missing = sum(a.get('status') == 'unavailable' for r in data['records'] for f in FILE_FIELDS for a in r[f])
     print(f"离线校验通过，{len(numbers)} 条问答，{count} 个本地附件，{missing} 个源站失效附件")
-
-
-def cell(text):
-    return html.escape(str(text), quote=False).replace('|', '\\|').replace('\n', ' ')
-
-
-def quoted(text):
-    return '\n'.join(('> ' + html.escape(line, quote=False)).rstrip() for line in text.split('\n'))
-
-
-def record_link(number):
-    start = (number - 1) // 100 * 100 + 1
-    return f'问答-{start:04d}-{start + 99:04d}.md#q-{number:04d}'
-
-
-def render(data, directory):
-    groups = {}
-    index = ['# RMU 2027 规则答疑索引', '',
-             f"收录于 {data['archivedAt']}。当前公开 {data['publishedCount']} 条。", '',
-             f'[原始分享页]({SOURCE}) · [归档说明](../README.md) · [结构化数据](问答数据.json)', '',
-             '| 编号 | 赛事 | 分类 | 问题 |', '| --- | --- | --- | --- |']
-    for r in data['records']:
-        n = r['number']
-        link = record_link(n)
-        marker = '' if r['published'] else '（源站已不在当前视图显示）'
-        index.append(f"| [#{n}]({link}){marker} | {cell(r['competition'])} | {cell(r['category'])} | {cell(r['question'][:100])} |")
-        filename = link.split('#')[0]
-        group = groups.setdefault(filename, [f'# RMU 2027 规则答疑 {filename[3:-3]}', '',
-            '以下问答转存自官方公开答疑面板。保留原文，适用性与修订情况以最新官方发布为准。', '', '[返回索引](README.md)', ''])
-        group += [f'<a id="q-{n:04d}"></a>', f'## #{n}', '',
-                  f"学校 {cell(r['university'])}　战队 {cell(r['team'])}<br>",
-                  f"赛事 {cell(r['competition'])}<br>", f"分类 {cell(r['category'])}<br>",
-                  f"置顶 {cell(r['pinned'])}<br>", f"[查看原始记录]({r['source']})", '']
-        if not r['published']:
-            group += ['此记录已不在当前公开视图中显示，保留历史归档。', '']
-        for field, label in [('question', '问题'), ('answer', '答复')]:
-            group += [f'### {label}', '', quoted(r[field]) if r[field] else '> 源站此字段为空。', '']
-            for a in r[field + 'Attachments']:
-                name = cell(a['name']).replace('[', '\\[').replace(']', '\\]')
-                if a.get('status') == 'unavailable':
-                    group += [f"[{name}（源附件暂不可下载，HTTP {a['httpStatus']}）]({r['source']})", '']
-                    continue
-                prefix = '!' if Path(a['file']).suffix.lower() in {'.png', '.jpg', '.jpeg', '.webp', '.gif'} else ''
-                group += [f"{prefix}[{name}]({a['file']})", '']
-    (directory / 'README.md').write_text('\n'.join(index) + '\n', encoding='utf-8')
-    for name, lines in groups.items():
-        (directory / name).write_text('\n'.join(lines).rstrip() + '\n', encoding='utf-8')
 
 
 def sync(rows, check=False, attachment_cache=None):
@@ -250,8 +206,9 @@ def sync(rows, check=False, attachment_cache=None):
                 for a in r[field]:
                     if r['published']:
                         a.update(meta[a['file']])
-        if not added and not changed and all(a == known.get(a['file']) for r in records for f in FILE_FIELDS for a in r[f]):
-            print('内容与附件均未变化，归档文件保持原样')
+        if previous.get('schemaVersion') and not added and not changed and all(a == known.get(a['file']) for r in records for f in FILE_FIELDS for a in r[f]):
+            rebuilt, removed = render(previous, DEST)
+            print(f'内容与附件均未变化，阅读布局更新 {rebuilt} 个，清理旧生成文件 {removed} 个')
             return
         data = {'schemaVersion': 1, 'source': SOURCE, 'title': 'RMU 2027 规则答疑公示面板',
                 'archivedAt': timestamp, 'publishedCount': len(rows), 'records': records}
@@ -264,11 +221,13 @@ def sync(rows, check=False, attachment_cache=None):
                   'added': added, 'changedOrWithdrawn': changed}
         (stage / '同步报告.json').write_bytes(json_bytes(report))
         DEST.mkdir(parents=True, exist_ok=True)
+        old_layout = managed_files(DEST)
         for src in stage.rglob('*'):
             if src.is_file() and src.name != '问答数据.json':
                 dst = DEST / src.relative_to(stage)
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, dst)
+        remove_obsolete(DEST, old_layout, managed_files(stage))
         # 数据文件最后替换，网络或解析失败不会覆盖上一次归档。
         temp_data = DEST / '问答数据.json.tmp'
         shutil.copyfile(stage / '问答数据.json', temp_data)
@@ -280,8 +239,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='只比对公开问答，不写文件、不下载附件')
     parser.add_argument('--verify', action='store_true', help='仅在本地验证问答与附件 SHA-256')
+    parser.add_argument('--rebuild', action='store_true', help='从本地快照重建单条正文和分类索引，不访问源站')
     args = parser.parse_args()
-    if args.verify:
+    if sum((args.verify, args.check, args.rebuild)) > 1:
+        parser.error('--verify、--check 和 --rebuild 不能同时使用')
+    if args.rebuild:
+        data = json.loads((DEST / '问答数据.json').read_text(encoding='utf-8'))
+        rebuilt, removed = render(data, DEST)
+        print(f'阅读布局更新 {rebuilt} 个，清理旧生成文件 {removed} 个')
+        verify()
+    elif args.verify:
         verify()
     else:
         sync(collect(), check=args.check)

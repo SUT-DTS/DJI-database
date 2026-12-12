@@ -14,7 +14,7 @@
 | **技术评审 Assessments** | 2024–2027 赛季规划、中期/完整形态考核、规则与裁判测评 | [技术评审/](技术评审) |
 | **赛事产品 Products** | 裁判系统、赛事引擎、机载端模块、机器人套件、电调电机配件 | [赛事产品/](赛事产品) |
 | **培训体系 Training** | 官方参赛攻略、开源材料、课程沙龙专栏索引 | [培训体系/](培训体系) |
-| **答疑汇总 Rule Q&A** | 按赛季归档公开问答、原编号与可用附件，支持手动同步 | [答疑汇总/](答疑汇总/README.md) |
+| **答疑汇总 Rule Q&A** | 一问一文件、赛事/问题分类索引与手动同步 | [答疑汇总/](答疑汇总/README.md) · [VSCode 工作区](RoboMaster答疑检索.code-workspace) |
 | **其他非官方资料 Community** | 战队与社区资料入口，当前预留 | [其他非官方资料/](其他非官方资料/README.md) |
 | **项目交接 Handover** | 目录边界、答疑同步、实测结果与后续待办 | [HANDOVER.md](HANDOVER.md) |
 | **清单与校验报告** | 本地抓取统计、跳转汇总、语言版本与参考文献说明 | [下载清单与校验报告](下载清单与校验报告.md) · [语言版本说明](语言版本说明与参考文献.md) |
@@ -82,7 +82,8 @@
 
 ### 5. 答疑汇总与非官方资料
 
-- [2027 规则答疑索引](答疑汇总/2027/README.md) · [同步说明](答疑汇总/同步说明.md)
+- [2027 规则答疑索引](答疑汇总/2027/README.md) · [分类索引](答疑汇总/2027/分类索引/README.md)
+- [VSCode 专用工作区](RoboMaster答疑检索.code-workspace) · [检索指南](答疑汇总/VSCode检索指南.md) · [同步说明](答疑汇总/同步说明.md)
 - [其他非官方资料](其他非官方资料/README.md)
 - 答疑按官方公开视图保留原文和来源，归档时间与附件失效项见各赛季数据和同步报告。本机及云端定时同步尚未启用。
 
@@ -133,7 +134,7 @@ This repository archives RoboMaster official documentation (2024–2027, both Ch
   - [RM Assistant](赛事产品/RM%20Assistant) · [Purchase & After-Sales](赛事产品/产品购买%20%26%20售后)
 - **Training System (`培训体系/`)**:
   - [Guide](培训体系/参赛攻略) · [Open-Source Materials](培训体系/开源材料) · [Courses & Salons](培训体系/课程沙龙)
-- **Rule Q&A (`答疑汇总/`)**: [2027 index](答疑汇总/2027/README.md) · [Manual synchronization](答疑汇总/同步说明.md). No scheduled job is enabled.
+- **Rule Q&A (`答疑汇总/`)**: [2027 index](答疑汇总/2027/README.md) · [Category index](答疑汇总/2027/分类索引/README.md) · [VSCode workspace](RoboMaster答疑检索.code-workspace) · [Manual synchronization](答疑汇总/同步说明.md). Each Q&A is stored in its own Markdown file. No scheduled job is enabled.
 - **Community Resources (`其他非官方资料/`)**: [Reserved directory](其他非官方资料/README.md).
 - **Maintainer Handover**: [HANDOVER.md](HANDOVER.md).
 - **Large Files (>100 MiB)**:
