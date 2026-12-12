@@ -85,7 +85,7 @@
 - [2027 规则答疑索引](答疑汇总/2027/README.md) · [分类索引](答疑汇总/2027/分类索引/README.md)
 - [VSCode 专用工作区](RoboMaster答疑检索.code-workspace) · [检索指南](答疑汇总/VSCode检索指南.md) · [同步说明](答疑汇总/同步说明.md)
 - [其他非官方资料](其他非官方资料/README.md)
-- 答疑按官方公开视图保留原文和来源，归档时间与附件失效项见各赛季数据和同步报告。GitHub Actions 已准备为每小时第 17 分钟同步，部署等待网页登录处理令牌缺少 workflow 权限的问题；[查看运行状态](https://github.com/SUT-DTS/DJI-database/actions/workflows/sync-qingflow.yml)。本机使用 `git pull --ff-only` 获取云端更新。
+- 答疑按官方公开视图保留原文和来源，归档时间与附件失效项见各赛季数据和同步报告。GitHub Actions 已启用每小时第 17 分钟同步，有变化时校验并提交；[查看运行状态](https://github.com/SUT-DTS/DJI-database/actions/workflows/sync-qingflow.yml)。本机使用 `git pull --ff-only` 获取云端更新。
 
 ---
 
@@ -134,7 +134,7 @@ This repository archives RoboMaster official documentation (2024–2027, both Ch
   - [RM Assistant](赛事产品/RM%20Assistant) · [Purchase & After-Sales](赛事产品/产品购买%20%26%20售后)
 - **Training System (`培训体系/`)**:
   - [Guide](培训体系/参赛攻略) · [Open-Source Materials](培训体系/开源材料) · [Courses & Salons](培训体系/课程沙龙)
-- **Rule Q&A (`答疑汇总/`)**: [2027 index](答疑汇总/2027/README.md) · [Category index](答疑汇总/2027/分类索引/README.md) · [VSCode workspace](RoboMaster答疑检索.code-workspace) · [Manual synchronization](答疑汇总/同步说明.md). Each Q&A is stored in its own Markdown file. An hourly GitHub Actions workflow is prepared locally; deployment is pending GitHub web sign-in because the current Git token lacks workflow scope. [View runs](https://github.com/SUT-DTS/DJI-database/actions/workflows/sync-qingflow.yml); use `git pull --ff-only` to update the local folder.
+- **Rule Q&A (`答疑汇总/`)**: [2027 index](答疑汇总/2027/README.md) · [Category index](答疑汇总/2027/分类索引/README.md) · [VSCode workspace](RoboMaster答疑检索.code-workspace) · [Manual synchronization](答疑汇总/同步说明.md). Each Q&A is stored in its own Markdown file. GitHub Actions synchronizes hourly at minute 17 and commits verified changes. [View runs](https://github.com/SUT-DTS/DJI-database/actions/workflows/sync-qingflow.yml); use `git pull --ff-only` to update the local folder.
 - **Community Resources (`其他非官方资料/`)**: [Reserved directory](其他非官方资料/README.md).
 - **Maintainer Handover**: [HANDOVER.md](HANDOVER.md).
 - **Large Files (>100 MiB)**:
