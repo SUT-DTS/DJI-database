@@ -8,6 +8,7 @@ import re
 
 LAYOUT_VERSION = 2
 MANIFEST = '阅读布局清单.json'
+READING_HINT = '> VSCode 中按 `Ctrl+Shift+V`（macOS `Cmd+Shift+V`）打开预览，即可单击编号查看问答。'
 
 
 def cell(text):
@@ -68,19 +69,19 @@ def reading_files(data):
             marker = '' if r['published'] else '（不再公示）'
             lines.append(f"| {link('#' + str(r['number']), prefix + paths[r['number']])}{marker} | {cell(r['competition'])} | {cell(r['category'])} | {cell(r['question'][:100])} |")
         return lines
-    index = ['# RMU 2027 规则答疑索引', '',
+    index = ['# RMU 2027 规则答疑索引', '', READING_HINT, '',
              f"来源快照 {data['archivedAt']}。当前公开 {data['publishedCount']} 条，历史保留 {len(records)} 条。", '',
              '[分类索引](分类索引/README.md) · [VSCode 检索指南](../VSCode检索指南.md) · [归档说明](../README.md)', '',
              f"[原始分享页]({data['source']}) · [结构化数据](问答数据.json)", '',
              '每条问答单独成文。文件名中的摘要截取自问题原文，完整内容以正文为准。', '']
-    group_index = ['# 2027 答疑分类索引', '', '[全部问答](../README.md) · [VSCode 检索指南](../../VSCode检索指南.md)', '']
+    group_index = ['# 2027 答疑分类索引', '', READING_HINT, '', '[全部问答](../README.md) · [VSCode 检索指南](../../VSCode检索指南.md)', '']
     for field, title, mapping in groups:
         summary = [f'## 按{title}浏览', '', '| 类别 | 当前公开 | 历史保留 |', '| --- | --- | --- |']
         for label, path in mapping.items():
             items = [r for r in records if (r[field] or '未分类') == label]
             published = sum(r['published'] for r in items)
             summary.append(f"| {link(label, path)} | {published} | {len(items)} |")
-            files[path] = text_file([f'# {title} · {cell(label)}', '',
+            files[path] = text_file([f'# {title} · {cell(label)}', '', READING_HINT, '',
                 '[返回分类索引](../README.md) · [全部问答](../../README.md)', '',
                 f'当前公开 {published} 条，历史保留 {len(items)} 条。类别沿用源站字段。', '', *table(items, '../../')])
         index += summary + ['']

@@ -1,5 +1,7 @@
 # 2027 答疑分类索引
 
+> VSCode 中按 `Ctrl+Shift+V`（macOS `Cmd+Shift+V`）打开预览，即可单击编号查看问答。
+
 [全部问答](../README.md) · [VSCode 检索指南](../../VSCode检索指南.md)
 
 ## 按赛事浏览

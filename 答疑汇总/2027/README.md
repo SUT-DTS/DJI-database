@@ -1,5 +1,7 @@
 # RMU 2027 规则答疑索引
 
+> VSCode 中按 `Ctrl+Shift+V`（macOS `Cmd+Shift+V`）打开预览，即可单击编号查看问答。
+
 来源快照 2026-12-12T17:41:18+08:00。当前公开 726 条，历史保留 726 条。
 
 [分类索引](分类索引/README.md) · [VSCode 检索指南](../VSCode检索指南.md) · [归档说明](../README.md)
