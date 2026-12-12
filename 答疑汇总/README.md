@@ -7,7 +7,7 @@
 - [VSCode 专用工作区](../RoboMaster答疑检索.code-workspace) · [检索指南](VSCode检索指南.md)
 - [2027 结构化问答数据](2027/问答数据.json)
 - [最近一次内容更新报告](2027/同步报告.json)
-- [同步方法与自动更新方案](同步说明.md)
+- [同步方法与自动更新说明](同步说明.md) · [云端运行记录](https://github.com/SUT-DTS/DJI-database/actions/workflows/sync-qingflow.yml)
 
 正文采用一问一文件，位于 `2027/问答/`，文件名为「四位编号＋问题原文摘要」。索引按源站赛事和问题分类组织，每条只存一份正文。索引编号使用纯数字链接，兼容 Office Viewer 的双击 / Ctrl+单击跳转，详细操作见检索指南。原文、学校、战队、置顶状态和问题/答复附件分开保留，来源记录链接可回查。附件下载为原文件，保存大小与 SHA-256。源站返回 404/410 的附件会明确列为失效项，对应问答正文仍保留。
 
@@ -17,4 +17,4 @@
 
 This directory archives publicly listed RoboMaster rule Q&A by season. Start with the [2027 index](2027/README.md), [category index](2027/分类索引/README.md), or the dedicated [VSCode workspace](../RoboMaster答疑检索.code-workspace). Each Q&A has its own Markdown file with its original number and a question excerpt in the filename. Questions, answers, original numbering, team/university attribution and available original attachments are preserved. Missing source attachments are explicitly marked. Each season applies only to that season. Always consult the latest official rules and Q&A.
 
-Use the Python standard-library tool described in [同步说明.md](同步说明.md) to compare, synchronize or verify the archive. No scheduled synchronization is enabled by this change.
+Use the Python standard-library tool described in [同步说明.md](同步说明.md) to compare, synchronize or verify the archive. GitHub Actions runs hourly at minute 17 and commits verified changes to `main`. See the [workflow runs](https://github.com/SUT-DTS/DJI-database/actions/workflows/sync-qingflow.yml).
