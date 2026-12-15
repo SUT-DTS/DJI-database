@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02",
   "title": "RMU 2027 规则答疑公示面板",
-  "archivedAt": "2026-12-12T17:41:18+08:00",
-  "publishedCount": 726,
+  "archivedAt": "2026-12-15T13:03:28+08:00",
+  "publishedCount": 743,
   "records": [
     {
       "id": "800986720",
@@ -14510,6 +14510,398 @@
       "question": "根据《RoboMaster2027机器人制作规范手册》第76页S145，以及规则答疑#547、#437、#319，我方对重装机器人电气隔离检录仍存在疑问。\n根据#547答疑，若采用在发射机构端24V转12V为42mm测速模块供电，重装机器人本体和发射机构裁判系统的12V均不用短接测试。\n根据#437答疑，对于“是否需要检测触点处是否为裁判系统的12V，GND，CANH，CANL”，回复为“不一定，以实际触点为准”。\n根据#319答疑，短接测试需要多次重复测试，具体持续时间以实际检录为准。\n\n我方希望进一步确认以下问题：\n1、由于机器人本体电源管理模块与离体发射机构会存在多路24V供电（GIMBAL、MiniPC等），其中只有一路会用于发射机构端24V转12V给测速模块供电，其余可归类为“自定义触点”。那么在检录时，仅这一路24V需要参与裁判系统4线的短接测试，是否需要提供材料或以其他方式证明该路供电与裁判系统发射模块的供电关系？\n2、如果依然按照测速模块4P航空线的常规接法（CANH、CANL、GND、12V），12V直供，不采用降压电路。在检录是是否需要提供材料或以其他方式证明4个触点与测速模块裁判系统4线的一一对应关系？\n3、市面上多数磁吸接头额定工作电压为12V，工作电流也很小。而在短接测试时，最直接的后级电路可能是对接接头处，有些保护电路设计无法避免测试时连接处的电弧或瞬态能量等因素，故希望知道短接测试的具体持续时间或具体测试方法，以此来进行元件选型和后续测试。",
       "questionAttachments": [],
       "answer": "1、是的，需在检录时向工作人员说明，如有需要可能会查看原理图或者检查实际接线\n2、需在检录时向工作人员说明，如有需要可能会检查实际接线\n3、短接方式由参赛队伍自行准备，可以自行设计适配机器人的短接方案，短接时间不定",
+      "answerAttachments": []
+    },
+    {
+      "id": "807572642",
+      "number": 727,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807572642",
+      "sourceUpdatedAt": 1797238295000,
+      "published": true,
+      "pinned": "否",
+      "university": "东莞理工学院",
+      "team": "ACE",
+      "competition": "超级对抗赛 University Championship",
+      "category": "制作规范手册 Robot Building Specification Manual",
+      "question": "问题一：在制作规范中有提及第三方成品， 留形科技所售卖的雷达Odin1 是否属于成品模组或成品系统？\n问题二： 留形科技所售卖的雷达Odin1是否属于市售通用产品？\n问题三：其淘宝价格为6199元 通过教育优惠下可以达到规则所要求的不超过5000元。 如果满足不属于成品模块且购买价格满足要求，那是否允许在赛场上进行使用？",
+      "questionAttachments": [
+        {
+          "name": "屏幕截图 2026-12-04 225059.png",
+          "source": "https://qingflow.com/api/storage/file/qingflow-uploads-prod/documents/data/invite/fpckalpss002/445f6edb-83a2-4660-a344-15b3eea33f02.png",
+          "file": "附件/de91088106eb74982e35.png",
+          "status": "available",
+          "bytes": 813929,
+          "sha256": "a270d101daf73c453e91fa5ebd51ebce90e00bd733900ecab7eac2d52759b9e5"
+        }
+      ],
+      "answer": "属于成品系统",
+      "answerAttachments": []
+    },
+    {
+      "id": "807572647",
+      "number": 728,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807572647",
+      "sourceUpdatedAt": 1797238301000,
+      "published": true,
+      "pinned": "否",
+      "university": "广东工商职业技术大学",
+      "team": "Alistun",
+      "competition": "超级对抗赛 University Championship",
+      "category": "制作规范手册 Robot Building Specification Manual",
+      "question": "您好，想咨询激光雷达在规则中应判定为成品系统还是成品模块？例如领沃HAP激光雷达，它售价7999元，请问该产品属于哪一类？",
+      "questionAttachments": [
+        {
+          "name": "微信图片_20261205145418_81_133.jpg",
+          "source": "https://qingflow.com/api/storage/file/qingflow-uploads-prod/documents/data/invite/fpckalpss00233298E8/f7ee1ce4-3c4f-4126-ad50-596f3bab049f.jpg",
+          "file": "附件/6d14a083a296653aa01a.jpg",
+          "status": "available",
+          "bytes": 48990,
+          "sha256": "b7ee4d3107c1d97c35e92d25b57a86222493ea985a9585d773b43172dcd680dc"
+        }
+      ],
+      "answer": "属于成品系统。",
+      "answerAttachments": []
+    },
+    {
+      "id": "807572650",
+      "number": 729,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807572650",
+      "sourceUpdatedAt": 1797238307000,
+      "published": true,
+      "pinned": "否",
+      "university": "哈尔滨工程大学",
+      "team": "创梦之翼",
+      "competition": "超级对抗赛 University Championship",
+      "category": "制作规范手册 Robot Building Specification Manual",
+      "question": "鉴于无人机现有尺寸和重量，当无人机停浆落入场地中时，无法保证在其它地面兵种的冲击或者碾压下不损坏，存在相关较贵成品损坏和电池电芯被破坏、着火甚至爆炸的风险，同时因为无人机本身特性不好判定对方是否为恶意行为，是否能直接对对方任何损坏我方无人机的行为作出判罚，以保障双方队伍机器人和场地安全使得比赛可以持续正常进行。",
+      "questionAttachments": [],
+      "answer": "暂时不会直接判罚，建议参赛队伍做好强度及缓冲设计，避免空中机器人出现安全风险。",
+      "answerAttachments": []
+    },
+    {
+      "id": "807572660",
+      "number": 730,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807572660",
+      "sourceUpdatedAt": 1797238315000,
+      "published": true,
+      "pinned": "否",
+      "university": "沈阳科技学院",
+      "team": "Navigate",
+      "competition": "高校联盟赛 University League",
+      "category": "制作规范手册 Robot Building Specification Manual",
+      "question": "新赛季装甲板模型改了，我想问一下3V3，1V1是否也使用使用新装甲板比赛？一月份的完整形态考核是用老装甲板考核还是要用新装甲板考核？",
+      "questionAttachments": [],
+      "answer": "1、此问题不属于规则答疑范围；\n2、UL完整形态的装甲板相关要求详见677号问题的回答；",
+      "answerAttachments": []
+    },
+    {
+      "id": "807572746",
+      "number": 731,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807572746",
+      "sourceUpdatedAt": 1797238470000,
+      "published": true,
+      "pinned": "否",
+      "university": "贵阳人文科技学院",
+      "team": "Remake",
+      "competition": "高校联盟赛 University League",
+      "category": "制作规范手册 Robot Building Specification Manual",
+      "question": "【机型】RMUL 高校联盟赛重装机器人，配置 1 个模块化 42mm 发射机构。\n\n【方案】侧面采用枪械式弹匣供弹：弹匣为纯机械弹簧结构，不含电机、电磁阀等电气件，也不单独供电；弹簧仅负责将 42mm 弹丸推送至待发/进弹位置，弹丸的发射加速由摩擦轮（电源）完成。弹匣通过定位销 + 刚性卡扣/螺丝与云台发射机构快拆连接，由参赛队员人工在准备阶段上弹环节装配到云台上，组装完毕后整体上场；比赛过程中弹匣保持与云台连接、不再拆分或取下。弹匣自身尺寸、重量独立核算不超限；拆下弹匣后发射机构本体满足 400×400×400 收纳尺寸，但弹匣装机、与机构物理连接后的完整装配体收纳包络超出 400×400×400。\n\n【咨询问题】\n1. 纯弹簧弹匣供弹（弹簧仅供弹推弹、不提供发射动能，发射加速由摩擦轮完成）是否符合制作规范 S1“能源形式仅限于电源和气源”的要求？枪械式弹匣供弹结构是否允许采用？\n2. 弹匣（弹簧、弹匣体及预装弹丸）是否计入模块化 42mm 发射机构的 400×400×400 最大收纳尺寸，以及 6kg 最大重量（含裁判系统）上限？\n3. 尺寸判定是否必须以弹匣装机后的完整装配状态为准？若完整装配体收纳尺寸超出 400³，仅拆下弹匣后发射机构与弹匣各自达标，该设计是否判定违规？\n4. 弹匣与机构采用定位销/卡扣/螺丝压紧等刚性实体互锁快拆，且仅在准备阶段上弹环节由人工拆装、场上不拆分，是否符合 S66 及规则 3.3.6、R38、R39 的要求？",
+      "questionAttachments": [
+        {
+          "name": "pwp.png",
+          "source": "https://qingflow.com/api/storage/file/qingflow-uploads-prod/documents/data/invite/fpckalpss002/172589d1-deae-42e0-bf0d-a38e3d48d743.png",
+          "file": "附件/10e51454119c8dad8d5e.png",
+          "status": "available",
+          "bytes": 755483,
+          "sha256": "3d36f92838fc06a680bb130a881cdf6aec87cbec789196db9e45e83a8d9ea559"
+        }
+      ],
+      "answer": "1、允许\n2、除弹丸不计入，其他均计入\n3、可以拆除，但所有结构需收纳在一起并且符合400×400×400的要求\n4、S66已说明除模块化42mm发射机构外，需说明具体怎么不符合R38、R39",
+      "answerAttachments": []
+    },
+    {
+      "id": "807572763",
+      "number": 732,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807572763",
+      "sourceUpdatedAt": 1797238521000,
+      "published": true,
+      "pinned": "否",
+      "university": "广东轻工职业技术大学",
+      "team": "Inventor",
+      "competition": "高校联盟赛 University League",
+      "category": "技术评审类问题 Technical Assessment",
+      "question": "重装在UC和UL的完整形态考核中，需要发射10发大弹丸，若我方机器人弹丸容量仅有5发，5发打完是人工手动快换还是机器人自己换弹。",
+      "questionAttachments": [],
+      "answer": "不限制换弹方式，但需注意项目完成前不可干预机器人；",
+      "answerAttachments": []
+    },
+    {
+      "id": "807574128",
+      "number": 733,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807574128",
+      "sourceUpdatedAt": 1797238960000,
+      "published": true,
+      "pinned": "否",
+      "university": "广西大学",
+      "team": "ROBOTZ",
+      "competition": "超级对抗赛 University Championship",
+      "category": "之前的规则答疑问题 Previous Q&A",
+      "question": "以答疑285的简图为例（发射机构电压为30v以内）：\n1.检录过程中是否要求使用电压表检测到机器人本体外露触点（触点1和2、3和6）上存在实际工作电压（如12、24V）？\n2.如果要求实现1，如果采用了某些硬件电路手段，实现检测到触点连接之后机器人本体才会开启对发射机构的供电，即在对接之前无法在本体的外露触点上检测到24V电压与12V电压，是否需要通过某些手段（如安装自制诱骗器）强制开启电压输出后再进行短接？\n3.如果不需要检测到外露电压，检录方式是否为先拆下发射机构，两两短接3456后，再安装发射机构，两两短接3456，再将3456分别与1和2短接？\n4.在检录全过程中，无论采用何种硬件隔离方式或有无发射机构的情况下，是否都不会直接短接用于为发射提供动力的1、2主供电？",
+      "questionAttachments": [],
+      "answer": "1、不需要\n2、可以具体说明，实现方案\n3、理解正确\n4、是的，但建议参赛队伍自行做好保护措施。",
+      "answerAttachments": []
+    },
+    {
+      "id": "807574244",
+      "number": 734,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807574244",
+      "sourceUpdatedAt": 1797239124000,
+      "published": true,
+      "pinned": "否",
+      "university": "重庆理工大学",
+      "team": "士继Dreamer",
+      "competition": "高校联盟赛 University League",
+      "category": "之前的规则答疑问题 Previous Q&A",
+      "question": "对于重装隔离连接器，是否允许在硬件电气隔离的基础上，额外增加物理断开措施？还是要求必须采用某种特定的隔离方式？",
+      "questionAttachments": [],
+      "answer": "满足规则要求的前提下，允许额外加装保护措施。",
+      "answerAttachments": []
+    },
+    {
+      "id": "807574287",
+      "number": 735,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807574287",
+      "sourceUpdatedAt": 1797239199000,
+      "published": true,
+      "pinned": "否",
+      "university": "重庆理工大学",
+      "team": "士继DREAMER",
+      "competition": "超级对抗赛 University Championship",
+      "category": "之前的规则答疑问题 Previous Q&A",
+      "question": "在之前的答疑 77 中曾说过可以用 MCU 原样转发 CAN报文 进行中继通讯，但是在 568 中又说 “可以使用成品模块直接转发” ，所以请问：现在到底允不允许自制 “使用MCU进行CAN原样转发的模块” 来进行隔离？即允不允许不使用成品转发模块，而是自己使用 通用MCU 编写程序实现 CAN报文 的原样转发？",
+      "questionAttachments": [
+        {
+          "name": "Snipaste_2026-12-08_20-39-45.png",
+          "source": "https://qingflow.com/api/storage/file/qingflow-uploads-prod/documents/data/invite/fpckalpss002/00c4de76-3e94-45ff-8129-a58430be1637.png",
+          "file": "附件/75da033e031c02de276f.png",
+          "status": "available",
+          "bytes": 177640,
+          "sha256": "4a0a9b946a2e0b18d759b5a43f3f15da9d6f10d0ddf60e9db7434b6805ab6ae4"
+        },
+        {
+          "name": "Snipaste_2026-12-08_20-43-54.png",
+          "source": "https://qingflow.com/api/storage/file/qingflow-uploads-prod/documents/data/invite/fpckalpss002/c4977cab-cfd5-4df6-b8cb-d256327c367b.png",
+          "file": "附件/e7d08572cc7014b68852.png",
+          "status": "available",
+          "bytes": 145873,
+          "sha256": "8f995c917f006017b4de660e62a00cfd2f2c10339199ff58b6b035a0184d9f9e"
+        }
+      ],
+      "answer": "允许，但不允许进行拆包和解包。",
+      "answerAttachments": []
+    },
+    {
+      "id": "807574574",
+      "number": 736,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807574574",
+      "sourceUpdatedAt": 1797239417000,
+      "published": true,
+      "pinned": "否",
+      "university": "深圳北理莫斯科大学",
+      "team": "北极龙",
+      "competition": "超级对抗赛 University Championship",
+      "category": "其他问题 Other",
+      "question": "据了解今年赛事规则允许用无人机遮挡飞镖靶引导灯来使镖架制导失效，若对方无人机遮挡住飞镖引导灯，是否能引导友方无人机对敌方无人机发起自杀式攻击，或控制友方地面单位对敌方无人机发起攻击？",
+      "questionAttachments": [],
+      "answer": "空中机器人发起直接撞击和地面机器人弹丸打击均是允许的。",
+      "answerAttachments": []
+    },
+    {
+      "id": "807575510",
+      "number": 737,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807575510",
+      "sourceUpdatedAt": 1797240434000,
+      "published": true,
+      "pinned": "否",
+      "university": "哈尔滨工业大学（威海）",
+      "team": "HERO",
+      "competition": "超级对抗赛 University Championship",
+      "category": "之前的规则答疑问题 Previous Q&A",
+      "question": "根据规则答疑275号，官方回答提到“不可在仍存在子系统/子机构时完全脱离工作台。”我们想要询问“脱离工作台的定义”。我们当前的理解为，脱离工作台定义为重装机器人与工作台在竖直方向上没有投影重合。在这种情况下，根据规则手册示意图，处于装配禁区的工作台仅为单方禁区。我方重装机器人是否可以通过攀越等方式登上工作台，以确保自身在装配过程中不会脱离工作台？",
+      "questionAttachments": [
+        {
+          "name": "屏幕截图 2026-12-10 231952.png",
+          "source": "https://qingflow.com/api/storage/file/qingflow-uploads-prod/documents/data/invite/fpckalpss0022AA796C/7b5ea05f-332b-409e-8123-718847be3c69.png",
+          "file": "附件/6b5e372a135fd4ec4bfd.png",
+          "status": "available",
+          "bytes": 121386,
+          "sha256": "e27e721ede03bf70801e938c5c91d67c7df6c6e8f84aaa3192238961b2ce2073"
+        },
+        {
+          "name": "屏幕截图 2026-12-10 232300.png",
+          "source": "https://qingflow.com/api/storage/file/qingflow-uploads-prod/documents/data/invite/fpckalpss0022AA796C/a71a95ba-21b3-4ce6-b652-18a692ed4cd5.png",
+          "file": "附件/af6203de6ecd69b6384d.png",
+          "status": "available",
+          "bytes": 310923,
+          "sha256": "d97471a725da787de49b6e20b94b2f393af3e4d8b7f9a469f3ada0caefc880bc"
+        }
+      ],
+      "answer": "允许但不建议，该处场地抗破坏能力可能较弱，若攀越方式不当，存在破坏场地的风险。",
+      "answerAttachments": []
+    },
+    {
+      "id": "807577004",
+      "number": 738,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807577004",
+      "sourceUpdatedAt": 1797240995000,
+      "published": true,
+      "pinned": "否",
+      "university": "杭州电子科技大学",
+      "team": "PHOENIX战队",
+      "competition": "超级对抗赛 University Championship",
+      "category": "制作规范手册 Robot Building Specification Manual",
+      "question": "问题一:如比赛规则手册上机场平台的图所示，机场平台周围有40mm高檐，是否允许该檐处于图传前禁止遮挡锥形区域对图传接收图像造成遮挡，若不可以，那么图传的安装位置对图传能接受到图像有要求吗\n问题二:如制作规范中对机场裁判系统主控模块的安装所示，是否允许机场在未安装主控模块情况下尺寸处在最大收缩尺寸，安装主控模块后仅主控模块超出最大收缩尺寸",
+      "questionAttachments": [
+        {
+          "name": "Screenshot_2026-12-08-18-17-05-28_31f8a70043d07079629586283eb56679.jpg",
+          "source": "https://qingflow.com/api/storage/file/qingflow-uploads-prod/documents/data/invite/fpckalpss002/e1469e53-2f7d-434e-95e1-1a95c3f57abb.jpg",
+          "file": "附件/b75cf0c727e2762d54b0.jpg",
+          "status": "available",
+          "bytes": 311872,
+          "sha256": "d996aa67c5222a7b24dd4736911a80791869af80337ef04f7765213a70739052"
+        },
+        {
+          "name": "Screenshot_2026-12-08-18-17-38-94_31f8a70043d07079629586283eb56679.jpg",
+          "source": "https://qingflow.com/api/storage/file/qingflow-uploads-prod/documents/data/invite/fpckalpss002/d033dbf7-9d89-4987-9e27-ef0f06647c28.jpg",
+          "file": "附件/933526bd9212ee110a88.jpg",
+          "status": "available",
+          "bytes": 523135,
+          "sha256": "84cc9d3dce081eb8c467dd9c4f96f8ea68e5a13a2f52428f36243acc6a22a836"
+        },
+        {
+          "name": "Screenshot_2026-12-08-18-18-35-07_31f8a70043d07079629586283eb56679.jpg",
+          "source": "https://qingflow.com/api/storage/file/qingflow-uploads-prod/documents/data/invite/fpckalpss002/96263e07-e7d4-43d6-a6b8-bfb36cbcf14a.jpg",
+          "file": "附件/bff3df542e4618f84c82.jpg",
+          "status": "available",
+          "bytes": 400794,
+          "sha256": "4078ed0d712c93138e2fe618af0373b84802aba6dab05d53efbc81553baeb293"
+        }
+      ],
+      "answer": "1、无图像要求\n2、裁判系统及其相关支架都需要符合最大伸展尺寸和最大收纳尺寸要求",
+      "answerAttachments": []
+    },
+    {
+      "id": "807579251",
+      "number": 739,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807579251",
+      "sourceUpdatedAt": 1797242538000,
+      "published": true,
+      "pinned": "否",
+      "university": "浙大城市学院",
+      "team": "RoboWisdom",
+      "competition": "高校联盟赛 University League",
+      "category": "技术评审类问题 Technical Assessment",
+      "question": "对于重装机器人在完整性测评中写到“1、参赛队伍自行制作工作台，最大尺寸为长 75cm、宽 45cm、高 40cm，台面须水平、稳固，机器人拾取与安装过程中不得发生移动或翻倒；”对此产生了疑问\n1.这里“移动”、“翻到”是指重装机器人上场之后底盘不能移动只能移动云台吗？还是指工作台不能移动翻到？\n2.能否采用移动机器人靠近发射机构并连接？\n3.在工作台上放置的发射机构能否超出工作台投影范围？",
+      "questionAttachments": [],
+      "answer": "1、指工作台；\n2、发射机构的装配方式不做要求，但需要满足制作规范和考核细则等要求；\n3、在开始装配前，发射机构必须在工作台范围内放置；在装配过程中，允许超出工作台范围，但不能完全离开工作台。",
+      "answerAttachments": []
+    },
+    {
+      "id": "807579291",
+      "number": 740,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807579291",
+      "sourceUpdatedAt": 1797242551000,
+      "published": true,
+      "pinned": "否",
+      "university": "南京理工大学",
+      "team": "Alliance",
+      "competition": "超级对抗赛 University Championship",
+      "category": "制作规范手册 Robot Building Specification Manual",
+      "question": "通过隧道的步兵/哨兵机器人设计有折叠云台，在各轴自由转动时存在有云台部件进入装甲板干涉范围的姿态，但是通过电控手段限制机器人在场上不会出现这样的姿态，并且同意在场上出现这种情况时按规则判罚，能否通过检录？如果可以，在检录时要如何说明场上不会出现这种情况？能否在检录区上电演示相关动作？",
+      "questionAttachments": [],
+      "answer": "可以通过检录，在检录过程中需向工作人员说明并演示，比赛期间如果出现该姿态会按照规则手册进行判罚。",
+      "answerAttachments": []
+    },
+    {
+      "id": "807579325",
+      "number": 741,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807579325",
+      "sourceUpdatedAt": 1797242558000,
+      "published": true,
+      "pinned": "否",
+      "university": "北京信息科技大学",
+      "team": "星辰",
+      "competition": "高校联盟赛 University League",
+      "category": "技术评审类问题 Technical Assessment",
+      "question": "在联盟赛完整形态考核中，有关旋转装甲板击打命中率的项目里，需要统计命中率并展示证明材料，但是根据官方日程安排，在联盟赛完整形态拍摄时新装甲板模块似乎仍未发布，那么在拍摄联盟赛完整形态的本项目时，是否允许安装本队持有的主控模块与旧装甲板模块，并展示掉血作为命中率依据？如果此行为不允许，那么允许通过什么方式作为命中率依据作为展示？",
+      "questionAttachments": [
+        {
+          "name": "04bd078f47b030e1b19c6555d067091c.png",
+          "source": "https://qingflow.com/api/storage/file/qingflow-uploads-prod/documents/data/invite/fpckalpss002/5a07c8a4-c527-4480-a2ac-6343ae821a5c.png",
+          "file": "附件/bf3177a6c39ffda84ab5.png",
+          "status": "available",
+          "bytes": 12436,
+          "sha256": "b178bb97725de6e93ca4387dbed520d22bb2fe67b35af87562504b1667765a14"
+        }
+      ],
+      "answer": "1、装甲板相关要求详见677号问题的回答；\n2、只需要确保证明材料能够清晰展示命中率，具体展示形式不做要求；",
+      "answerAttachments": []
+    },
+    {
+      "id": "807579428",
+      "number": 742,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807579428",
+      "sourceUpdatedAt": 1797242599000,
+      "published": true,
+      "pinned": "否",
+      "university": "南京邮电大学",
+      "team": "potential战队",
+      "competition": "超级对抗赛 University Championship",
+      "category": "制作规范手册 Robot Building Specification Manual",
+      "question": "是否允许自制接收机，兼容规则允许的遥控器？我们保证接收机只单向接受遥控器的信号，不会主动发射，不干扰现场通信",
+      "questionAttachments": [],
+      "answer": "不允许自制。",
+      "answerAttachments": []
+    },
+    {
+      "id": "807579430",
+      "number": 743,
+      "source": "https://qingflow.com/appView/g79clgn1kk02/shareView/g79clh9dkk02?applyId=807579430",
+      "sourceUpdatedAt": 1797242609000,
+      "published": true,
+      "pinned": "否",
+      "university": "东北大学",
+      "team": "TDT",
+      "competition": "超级对抗赛 University Championship",
+      "category": "制作规范手册 Robot Building Specification Manual",
+      "question": "假设现存在一辆四轮底盘，上部结构为仿人形的双臂重装机器人如图一，请回答以下问题：\n（1）如图2所示选取x轴，x轴负方向底盘边缘为y轴，选取原点o，此时左臂（图中标注左），任意活动不超过900*1800的矩形，右臂靠墙无法左右活动，但是其前后摆动也不超出900*1800的矩形，此时满足伸展尺寸检录要求2的序号2。然后选取x正方向边缘为y轴。检验是否满足伸展尺寸要求2的序号1，如图3所示。此时得到右臂（图中标注右），任意活动不超过900*1800的矩形，左臂靠墙无法左右活动，但是其前后摆动也不超出900*1800的矩形，此时满足伸展尺寸检录要求2的序号1.假设其在z轴也满足高度限制，那么该机器人是否视为满足伸展尺寸？\n（2）如果问题（1）答案为不满足，那请回答问题（2）：如上图绘制的机器人不满足伸展尺寸2是否是因为不符合选取机体外边缘为y轴的定义？\n（3）对于问题（2），如果不是，请描述该检录方式具体违背了什么规则。如果是，那么机体外边缘是否是指机器人所有结构在x轴可达的最远距离处，而非底盘结构在x轴可达的最远距离。",
+      "questionAttachments": [
+        {
+          "name": "b532e30fc2b862bf6af6ce06708bb1c2.png",
+          "source": "https://qingflow.com/api/storage/file/qingflow-uploads-prod/documents/data/invite/fpckalpss002/6d22bb34-16df-4cfe-83b5-084aa9c78e3b.png",
+          "file": "附件/c6dadd498486f8aa4c75.png",
+          "status": "available",
+          "bytes": 75845,
+          "sha256": "c71bf17790c1c4f3de54d24fa84f360bf4c3fa9788a8e069d6907f1591bdf850"
+        },
+        {
+          "name": "f47ea71125723465689784efd674e15a.png",
+          "source": "https://qingflow.com/api/storage/file/qingflow-uploads-prod/documents/data/invite/fpckalpss002/d4740da8-345e-41cd-b9a7-5fe8ffe0e821.png",
+          "file": "附件/09fec9a04eac24306a8b.png",
+          "status": "available",
+          "bytes": 44318,
+          "sha256": "d35e22b039887eb8fba0a0449616e5b08e5d9faaca44dd40594c7f1d90c56c4f"
+        },
+        {
+          "name": "QQ20261209-203657_7a5e5b55-0e2e-46e9-8a81-e7c467de6375.png",
+          "source": "https://qingflow.com/api/storage/file/qingflow-uploads-prod/documents/data/invite/fpckalpss002/50ddcc08-ca5d-4cc0-99a8-fd896f943633.png",
+          "file": "附件/e4cb6d64f5e4f172d525.png",
+          "status": "available",
+          "bytes": 80930,
+          "sha256": "c15aefc24dcedad854b93972f3be3a93e580d0599bb6b1165c41feff1a35420a"
+        }
+      ],
+      "answer": "从文字描述看符合检录要求，需注意机械臂任意摆动均不可以超出该空间。",
       "answerAttachments": []
     }
   ]
