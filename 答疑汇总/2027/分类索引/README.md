@@ -9,13 +9,13 @@
 | 类别 | 当前公开 | 历史保留 |
 | --- | --- | --- |
 | [超级对抗赛 University Championship](<赛事/超级对抗赛.md>) | 564 | 564 |
-| [高校联盟赛 University League](<赛事/高校联盟赛.md>) | 179 | 179 |
+| [高校联盟赛 University League](<赛事/高校联盟赛.md>) | 180 | 180 |
 
 ## 按问题分类浏览
 
 | 类别 | 当前公开 | 历史保留 |
 | --- | --- | --- |
-| [之前的规则答疑问题 Previous Q&amp;A](<问题分类/之前的规则答疑问题.md>) | 95 | 95 |
+| [之前的规则答疑问题 Previous Q&amp;A](<问题分类/之前的规则答疑问题.md>) | 96 | 96 |
 | [其他问题 Other](<问题分类/其他问题.md>) | 43 | 43 |
 | [制作规范手册 Robot Building Specification Manual](<问题分类/制作规范手册.md>) | 384 | 384 |
 | [参赛手册 Participant Manual](<问题分类/参赛手册.md>) | 9 | 9 |

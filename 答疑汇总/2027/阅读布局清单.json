@@ -1,11 +1,11 @@
 {
   "layoutVersion": 2,
   "files": {
-    "README.md": "9595af3f1affc20ac4e1222b10d93fd1d4d1bda419d97a8eb06198d593c826f1",
-    "分类索引/README.md": "09e885a1bd0550cdb68152505faa8f2529b11be386ff593290ce15b2243bfd16",
+    "README.md": "7cf01f8e88067396fa5bfdfcf3d7ce22079a637848445faea67377b11e2b43af",
+    "分类索引/README.md": "73ad60ab63141ef988de2a2587b92e7c2505758da7b7d594c23075101691f40f",
     "分类索引/赛事/超级对抗赛.md": "04d45d947b02fdbc4ecaae428a7daef7c82ceee6cee61f7edbf1eec489ff4ffc",
-    "分类索引/赛事/高校联盟赛.md": "d55ba8afc055bf86e926f1fca6430d5751183b6e41d93d17558c636c1e17ad4e",
-    "分类索引/问题分类/之前的规则答疑问题.md": "bd2c2b92405165fd368b4d05e49f45d982a034eae78021815522a15cafbbd5d0",
+    "分类索引/赛事/高校联盟赛.md": "efb7dcf0053ace0ff0f96d86ac28b8026ecc5c21a741b31d04f477cfc03b1576",
+    "分类索引/问题分类/之前的规则答疑问题.md": "08c27fd390f169d9701e2e549c7fba3324483b2e6f49b469f8050a19aa5c99ad",
     "分类索引/问题分类/其他问题.md": "6da7c2033990887ed29a844130a9659547b656ca7f3088fad6da5ee57e5f683d",
     "分类索引/问题分类/制作规范手册.md": "01800636ea336ac1a6392affbb9ecd0b74c75dacd321dfcba3cd7a2496ff929c",
     "分类索引/问题分类/参赛手册.md": "bca0a503b4a6b042183d23aaa3ca461eabcfabc98f0de58cc8387213bced228b",
@@ -753,6 +753,7 @@
     "问答/0740-通过隧道的步兵-哨兵机器人设计有折叠云台，在各轴自由转动时存在有云台部件进入装甲.md": "33b4024a724e20eabbbd0caae576b38f89c2788b5a94754d1e37dce2ec17f5ba",
     "问答/0741-在联盟赛完整形态考核中，有关旋转装甲板击打命中率的项目里，需要统计命中率并展示证.md": "1391cb253f7b74c4b94f0ffa103e9952a8af3cc543ffc6fcaca0fcdcb0ddb903",
     "问答/0742-是否允许自制接收机，兼容规则允许的遥控器？我们保证接收机只单向接受遥控器的信号，.md": "7e7ecae4c9450c15f68af06f963a6594d2010c1ce17cf3d83de22eba10f1cb9e",
-    "问答/0743-假设现存在一辆四轮底盘，上部结构为仿人形的双臂重装机器人如图一，请回答以下问题：.md": "87db024d68cb581a870d10adee23ded936f2e416ab447acb95c123458fa974d4"
+    "问答/0743-假设现存在一辆四轮底盘，上部结构为仿人形的双臂重装机器人如图一，请回答以下问题：.md": "87db024d68cb581a870d10adee23ded936f2e416ab447acb95c123458fa974d4",
+    "问答/0744-677号答疑确定了UL完整形态考核统一使用与AM02小装甲模块尺寸大小一致的装甲板或等价指示.md": "8129de29da26a9020ca0f25bc86a7ee5e6f2dab5b95d63844a324c31cd12776c"
   }
 }
