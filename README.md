@@ -15,7 +15,7 @@
 | **赛事产品 Products** | 裁判系统、赛事引擎、机载端模块、机器人套件、电调电机配件 | [赛事产品/](赛事产品) |
 | **培训体系 Training** | 官方参赛攻略、开源材料、课程沙龙专栏索引 | [培训体系/](培训体系) |
 | **答疑汇总 Rule Q&A** | 一问一文件、赛事/问题分类索引与手动同步 | [答疑汇总/](答疑汇总/README.md) · [VSCode 工作区](RoboMaster答疑检索.code-workspace) |
-| **其他非官方资料 Community** | 战队与社区资料入口，当前预留 | [其他非官方资料/](其他非官方资料/README.md) |
+| **其他非官方资料 Community** | 战队与社区资料（含 2027 测评整理题库） | [其他非官方资料/](其他非官方资料/README.md) |
 | **项目交接 Handover** | 目录边界、答疑同步、实测结果与后续待办 | [HANDOVER.md](HANDOVER.md) |
 | **清单与校验报告** | 本地抓取统计、跳转汇总、语言版本与参考文献说明 | [下载清单与校验报告](下载清单与校验报告.md) · [语言版本说明](语言版本说明与参考文献.md) |
 
@@ -135,7 +135,7 @@ This repository archives RoboMaster official documentation (2024–2027, both Ch
 - **Training System (`培训体系/`)**:
   - [Guide](培训体系/参赛攻略) · [Open-Source Materials](培训体系/开源材料) · [Courses & Salons](培训体系/课程沙龙)
 - **Rule Q&A (`答疑汇总/`)**: [2027 index](答疑汇总/2027/README.md) · [Category index](答疑汇总/2027/分类索引/README.md) · [VSCode workspace](RoboMaster答疑检索.code-workspace) · [Manual synchronization](答疑汇总/同步说明.md). Each Q&A is stored in its own Markdown file. GitHub Actions synchronizes hourly at minute 17 and commits verified changes. [View runs](https://github.com/SUT-DTS/DJI-database/actions/workflows/sync-qingflow.yml); use `git pull --ff-only` to update the local folder.
-- **Community Resources (`其他非官方资料/`)**: [Reserved directory](其他非官方资料/README.md).
+- **Community Resources (`其他非官方资料/`)**: [Index & 2027 practice question banks](其他非官方资料/README.md).
 - **Maintainer Handover**: [HANDOVER.md](HANDOVER.md).
 - **Large Files (>100 MiB)**:
   - 3 tutorial/video archives are hosted in GitHub Releases ([`v1.0.0-assets`](https://github.com/SUT-DTS/DJI-database/releases/tag/v1.0.0-assets)).
